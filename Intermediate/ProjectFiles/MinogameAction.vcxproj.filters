@@ -106,6 +106,15 @@
     <ClInclude Include="..\..\Source\MinogameAction\WarriorHeroController.h">
       <Filter>Source\MinogameAction</Filter>
     </ClInclude>
+    <Filter Include="Source\MinogameAction\Actor">
+      <UniqueIdentifier>{7DA3902B-7403-352C-8B2F-6704D73F471B}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\MinogameAction\Actor\Bullet.cpp">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\Actor\Bullet.h">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClInclude>
     <Filter Include="Source\MinogameAction\MakeTitle">
       <UniqueIdentifier>{F189EC79-B526-3D05-8D11-78639B16637F}</UniqueIdentifier>
     </Filter>

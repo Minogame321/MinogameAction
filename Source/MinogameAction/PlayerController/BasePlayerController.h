@@ -13,5 +13,4 @@ class MINOGAMEACTION_API ABasePlayerController
 protected:
     virtual void SetupInputComponent() override;
 
-    void OnRightClick();
 };
