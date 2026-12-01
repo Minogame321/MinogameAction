@@ -27,11 +27,12 @@ void ABullet::Tick(float DeltaTime)
 	MoveStraight(DeltaTime);
 }
 
-// X方向にfMoveAmoutだけ進む
+// 向いてる方向にfMoveAmoutだけ進む
 void ABullet::MoveStraight(float DeltaTime)
 {
 	FVector sLocation = GetActorLocation();
-	sLocation.X += fMoveAmout * DeltaTime;
+	FVector sVelocity = GetActorForwardVector() * fMoveAmout;
+	sLocation += sVelocity * DeltaTime;
 
 	SetActorLocation(sLocation);
 }

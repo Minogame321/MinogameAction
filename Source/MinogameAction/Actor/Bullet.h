@@ -19,7 +19,7 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	// X方向にfMoveAmoutだけ進む
+	// 向いてる方向にfMoveAmoutだけ進む
 	virtual void MoveStraight(float DeltaTime);
 
 public:	
