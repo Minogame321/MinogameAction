@@ -43,6 +43,18 @@
     <ClInclude Include="..\..\Source\MinogameAction\Debug.h">
       <Filter>Source\MinogameAction</Filter>
     </ClInclude>
+    <ClCompile Include="..\..\Source\MinogameAction\EnemyCharacter.cpp">
+      <Filter>Source\MinogameAction</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\EnemyCharacter.h">
+      <Filter>Source\MinogameAction</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\MinogameAction\MainGameMode.cpp">
+      <Filter>Source\MinogameAction</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\MainGameMode.h">
+      <Filter>Source\MinogameAction</Filter>
+    </ClInclude>
     <None Include="..\..\Source\MinogameAction\MinogameAction.Build.cs">
       <Filter>Source\MinogameAction</Filter>
     </None>
@@ -62,6 +74,12 @@
       <Filter>Source\MinogameAction</Filter>
     </ClCompile>
     <ClInclude Include="..\..\Source\MinogameAction\MinogameActionGameMode.h">
+      <Filter>Source\MinogameAction</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\MinogameAction\PlayerCharacter.cpp">
+      <Filter>Source\MinogameAction</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\PlayerCharacter.h">
       <Filter>Source\MinogameAction</Filter>
     </ClInclude>
     <ClCompile Include="..\..\Source\MinogameAction\TestAction.cpp">
@@ -124,6 +142,9 @@
     <ClCompile Include="..\..\Source\MinogameAction\PlayerController\BasePlayerController.cpp">
       <Filter>Source\MinogameAction\PlayerController</Filter>
     </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\PlayerController\BasePlayerController.h">
+      <Filter>Source\MinogameAction\PlayerController</Filter>
+    </ClInclude>
     <Filter Include="Source\MinogameAction\UI">
       <UniqueIdentifier>{BE72CC54-48F9-30A8-9A31-1268F1D65599}</UniqueIdentifier>
     </Filter>
@@ -139,18 +160,11 @@
     <ClInclude Include="..\..\Source\MinogameAction\UI\CmnProgressBar.h">
       <Filter>Source\MinogameAction\UI</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\Source\MinogameAction\PlayerController\BasePlayerController.h">
-      <Filter>Source\MinogameAction\PlayerController</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\Source\MinogameAction\UI\TestUIWidget.h">
-      <Filter>Source\MinogameAction\UI</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
     <ClCompile Include="..\..\Source\MinogameAction\UI\TestUIWidget.cpp">
       <Filter>Source\MinogameAction\UI</Filter>
     </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\UI\TestUIWidget.h">
+      <Filter>Source\MinogameAction\UI</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
