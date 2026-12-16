@@ -176,4 +176,14 @@
       <Filter>Source\MinogameAction\UI</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\Source\MinogameAction\Actor\PhysicsBullet.cpp">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\Source\MinogameAction\Actor\PhysicsBullet.h">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClInclude>
+  </ItemGroup>
 </Project>
