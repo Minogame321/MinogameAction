@@ -20,10 +20,11 @@ APhysicsBullet::APhysicsBullet()
     if (m_pMesh) {
         m_pMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
         m_pMesh->SetupAttachment(RootComponent);
+        // Mesh自身の物理シミュレーションは無効
+        m_pMesh->SetSimulatePhysics(false);
     }
 
-    // Mesh自身の物理シミュレーションは無効
-    m_pMesh->SetSimulatePhysics(false);
+
 
     // Projectile Movement
     m_pProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(
@@ -31,7 +32,7 @@ APhysicsBullet::APhysicsBullet()
     );
     if (m_pProjectileMovement) {
         // Projectileが移動させるものを登録
-        m_pProjectileMovement->SetUpdatedComponent(Collision);
+        m_pProjectileMovement->SetUpdatedComponent(m_pCollision);
         // 初速
         m_pProjectileMovement->InitialSpeed = 2.0f;
         //　最速

@@ -115,6 +115,18 @@
     <ClInclude Include="..\..\Source\MinogameAction\Actor\Bullet.h">
       <Filter>Source\MinogameAction\Actor</Filter>
     </ClInclude>
+    <ClCompile Include="..\..\Source\MinogameAction\Actor\PhysicsBullet.cpp">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\Actor\PhysicsBullet.h">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\MinogameAction\Actor\Tullet.cpp">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\Actor\Tullet.h">
+      <Filter>Source\MinogameAction\Actor</Filter>
+    </ClInclude>
     <Filter Include="Source\MinogameAction\MakeTitle">
       <UniqueIdentifier>{F189EC79-B526-3D05-8D11-78639B16637F}</UniqueIdentifier>
     </Filter>
@@ -174,16 +186,6 @@
     </ClCompile>
     <ClInclude Include="..\..\Source\MinogameAction\UI\TestUIWidget.h">
       <Filter>Source\MinogameAction\UI</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="..\..\Source\MinogameAction\Actor\PhysicsBullet.cpp">
-      <Filter>Source\MinogameAction\Actor</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\Source\MinogameAction\Actor\PhysicsBullet.h">
-      <Filter>Source\MinogameAction\Actor</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
