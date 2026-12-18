@@ -2,6 +2,7 @@
 
 
 #include "PlayerCharacter.h"
+#include "Util/DebugUtil.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -23,6 +24,12 @@ void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+
+    float speed = 1.0f;
+    MoveForward(speed);
+    FString Str = FString("");
+    Str += FString::FromInt(speed);
+    DebugUtil::Print(Str);
 }
 
 // Called to bind functionality to input
@@ -32,3 +39,28 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 }
 
+void APlayerCharacter::MoveForward(float Value)
+{
+    if (Controller && Value != 0.0f) {
+        // キャラクタの向きが得られる
+        const FRotator Rotation = Controller->GetControlRotation();
+
+        // 進行方向の決定はYawだけ見られればOK
+        const FRotator YawRotation(0.0f, Rotation.Yaw, 0.0f);
+
+        // //FRotationMatrix(YawRotation)：回転情報から回転行列を作る
+        // GetUnitAxis(EAxis::X)：その回転行列からX軸方向の単位ベクトルを取得する
+        // EAxis:Xは進行方向のデフォが+Xだから？
+        const FVector Direction = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+
+        AddMovementInput(Direction, Value);
+    }
+}
+// ※
+/*
+* Yaw	Direction
+0°	(1, 0, 0)
+90°	(0, 1, 0)
+180°	(-1, 0, 0)
+270°	(0, -1, 0)
+*/

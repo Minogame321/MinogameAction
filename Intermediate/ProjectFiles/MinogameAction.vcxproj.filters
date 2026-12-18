@@ -187,5 +187,14 @@
     <ClInclude Include="..\..\Source\MinogameAction\UI\TestUIWidget.h">
       <Filter>Source\MinogameAction\UI</Filter>
     </ClInclude>
+    <Filter Include="Source\MinogameAction\Util">
+      <UniqueIdentifier>{3EB4E1A6-DC1A-38EE-A951-2AB8CE2BED32}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\MinogameAction\Util\DebugUtil.cpp">
+      <Filter>Source\MinogameAction\Util</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\MinogameAction\Util\DebugUtil.h">
+      <Filter>Source\MinogameAction\Util</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

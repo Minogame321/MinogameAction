@@ -19,6 +19,11 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
+	// 向いてる方向に勅撰する処理
+	// Value:移動量
+	void MoveForward(float Value);
+
+
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
