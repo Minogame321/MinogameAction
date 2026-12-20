@@ -257,6 +257,9 @@ C:\Users\takku\Unreal_Engine\MinogameAction\Source\MinogameAction\Util\DebugUtil
 /I Runtime\AugmentedReality\Public
 /I ..\Intermediate\Build\Win64\UnrealEditor\Inc\MRMesh
 /I Runtime\MRMesh\Public
+/I ..\Plugins\Experimental\EnhancedInput\Intermediate\Build\Win64\UnrealEditor\Inc\EnhancedInput
+/I ..\Plugins\Experimental\EnhancedInput\Source
+/I ..\Plugins\Experimental\EnhancedInput\Source\EnhancedInput\Public
 /I ThirdParty\mimalloc\include
 /I ThirdParty\LibTiff\Source\Win64
 /I ThirdParty\LibTiff\Source
@@ -277,10 +280,7 @@ C:\Users\takku\Unreal_Engine\MinogameAction\Source\MinogameAction\Util\DebugUtil
 /I "C:\Program Files (x86)\Windows Kits\10\include\10.0.22621.0\shared"
 /I "C:\Program Files (x86)\Windows Kits\10\include\10.0.22621.0\um"
 /I "C:\Program Files (x86)\Windows Kits\10\include\10.0.22621.0\winrt"
-/FI"C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\MinogameActionEditor\Development\Engine\SharedPCH.Engine.ShadowErrors.h"
-/FI"C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\UnrealEditor\Development\MinogameAction\Definitions.MinogameAction.h"
-/Yu"C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\MinogameActionEditor\Development\Engine\SharedPCH.Engine.ShadowErrors.h"
-/Fp"C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\MinogameActionEditor\Development\Engine\SharedPCH.Engine.ShadowErrors.h.pch"
+/FI"C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\UnrealEditor\Development\MinogameAction\Definitions.h"
 /Fo"C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\UnrealEditor\Development\MinogameAction\DebugUtil.cpp.obj"
 /sourceDependencies C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\UnrealEditor\Development\MinogameAction\DebugUtil.cpp.json
 /Zc:inline

@@ -75,17 +75,7 @@ void APlayerCharacter::Tick(float DeltaTime)
     FString Str = FString("");
     Str += FString::FromInt(speed);
 
-    APlayerController* PC = Cast<APlayerController>(GetController());
-    if (!PC) return;
-
-    for (int32 i = 1; i <= 19; ++i)
-    {
-        const FKey ButtonKey(*FString::Printf(TEXT("GenericUSBController_Button%d"), i));
-        if (PC->IsInputKeyDown(ButtonKey))
-        {
-            DebugUtil::Print(TEXT("Pressed: %s"), *ButtonKey.ToString());
-        }
-    }
+    DebugUtil::PrintPushedControllerButton(GetController());
 }
 
 // Called to bind functionality to input
@@ -93,9 +83,9 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-    if (m_pIAJump == nullptr)
-    {
-        UE_LOG(LogTemp, Error, TEXT("IA_Jump is NULL"));
+    if (!m_pIMCPlayer) {
+        DebugUtil::Print("APlayerCharacter::SetupPlayerInputComponent m_pIMCPlayer null");
+        return;
     }
 
 
@@ -103,12 +93,17 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
     if (EnhancedInput)
     {
-        EnhancedInput->BindAction(
-            m_pIAJump,
-            ETriggerEvent::Started,
-            this,
-            &APlayerCharacter::Jump
-        );
+        const TArray<FEnhancedActionKeyMapping>& Mappings = m_pIMCPlayer->GetMappings();
+        for (const FEnhancedActionKeyMapping& Mapping : Mappings) {
+            if (Mapping.Action->GetFName() == FName("IA_Jump")) {
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Started,
+                    this,
+                    &Super::Jump
+                );
+            }
+        }
     }
 
 }
@@ -138,9 +133,4 @@ void APlayerCharacter::MoveForward(float Value)
 180°	(-1, 0, 0)
 270°	(0, -1, 0)
 */
-
-void APlayerCharacter::Jump()
-{
-    Super::Jump();
-}
 

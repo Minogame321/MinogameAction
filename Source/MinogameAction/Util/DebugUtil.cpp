@@ -3,22 +3,40 @@
 
 namespace DebugUtil
 {
-	void Print(const FString& Msg, const FColor& Color, int InKey)
+	void Print(const FString& Msg)
 	{
 		if (GEngine) {
 			GEngine->AddOnScreenDebugMessage(
-				InKey,
+				-1,
 				7.f,
-				Color,
+				FColor::Green,
 				Msg
 			);
 		}
 	}
 
-	void Print(const FString& Msg, const FString arg, const FColor& Color, int InKey)
+
+
+
+
+	void PrintPushedControllerButton(AController* pController)
 	{
-		FString Message = FString::Printf(TEXT("%s %s"), *Msg, *arg);
-		Print(Message, Color, InKey);
+		if (!pController) {
+			Print("Assert DebugUtil PrintPushedControllerButton");
+			return;
+		}
+
+		// ボタン
+		APlayerController* PC = Cast<APlayerController>(pController);
+		for (int32 i = 1; i <= 19; ++i) {
+			// 実際のコントローラーは別でみなきゃいけない
+			const FKey ButtonKey(*FString::Printf(TEXT("GenericUSBController_Button%d"), i));
+			if (PC->IsInputKeyDown(ButtonKey)) {
+				DebugUtil::PrintWithArg(TEXT("Pressed: %s"), *ButtonKey.ToString());
+			}
+		}
+
+
 	}
 }
 

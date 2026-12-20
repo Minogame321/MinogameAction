@@ -43,8 +43,5 @@ protected:
 protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> m_pIAJump;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> m_pIMCPlayer;
 };

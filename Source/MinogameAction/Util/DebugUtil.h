@@ -3,19 +3,22 @@
 
 #include "CoreMinimal.h"
 
+class AController;
+
 namespace DebugUtil
 {
-	// 画面上に、渡されたMsgを表示
-	void Print(
-		const FString& Msg,
-		const FColor& Color = FColor::MakeRandomColor(),
-		int InKey = -1
-	);
+	// start:画面上に、渡されたMsgを表示
+	void Print(const FString& Msg);
 
-	void Print(
-		const FString& Msg,
-		const FString arg,
-		const FColor& Color = FColor::MakeRandomColor(),
-		int InKey = -1
-	);
+	// 引数付きのPrint
+	template<typename FmtType, typename... Args>
+	void PrintWithArg(const FmtType& Format, Args... args) {
+		Print(FString::Printf(Format, args...));
+	}
+
+	//end:画面上に、渡されたMsgを表示
+
+	// start:押されてるコントローラー表示
+	void PrintPushedControllerButton(AController* pController);
+	// end:押されてるコントローラー表示
 }
