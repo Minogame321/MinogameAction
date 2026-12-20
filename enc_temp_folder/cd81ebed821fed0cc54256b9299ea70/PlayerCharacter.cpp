@@ -49,6 +49,11 @@ void APlayerCharacter::SetupLocalPlayerInputByEnhancedInput()
         return;
     }
 
+    if (!m_pIMCPlayer) {
+        DebugUtil::Print("APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
+        return;
+    }
+
     // 最後にEnhancedInput
     UEnhancedInputLocalPlayerSubsystem* pSubsystem =
         pLocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>();
@@ -72,6 +77,15 @@ void APlayerCharacter::Tick(float DeltaTime)
 
     APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC) return;
+
+    for (int32 i = 1; i <= 19; ++i)
+    {
+        const FKey ButtonKey(*FString::Printf(TEXT("GenericUSBController_Button%d"), i));
+        if (PC->IsInputKeyDown(ButtonKey))
+        {
+            DebugUtil::Print(TEXT("Pressed: %s"), *ButtonKey.ToString());
+        }
+    }
 }
 
 // Called to bind functionality to input
@@ -84,6 +98,7 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
         UE_LOG(LogTemp, Error, TEXT("IA_Jump is NULL"));
     }
 
+
     // Jumpアクションが来たらジャンプ
     UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
     if (EnhancedInput)
@@ -92,7 +107,7 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
             m_pIAJump,
             ETriggerEvent::Started,
             this,
-            &Super::Jump
+            &APlayerCharacter::Jump
         );
     }
 
@@ -123,4 +138,9 @@ void APlayerCharacter::MoveForward(float Value)
 180°	(-1, 0, 0)
 270°	(0, -1, 0)
 */
+
+void APlayerCharacter::Jump()
+{
+    Super::Jump();
+}
 
