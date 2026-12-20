@@ -23,6 +23,9 @@ APlayerCharacter::APlayerCharacter()
     m_fSpeed = 0.1f;
     m_fDashSpeed = m_fSpeed * 10.0f;
 
+    m_sInitialLocation = FVector::ZeroVector;
+    m_sInitialRotation = FRotator::ZeroRotator;
+
 }
 
 // Called when the game starts or when spawned
@@ -31,6 +34,9 @@ void APlayerCharacter::BeginPlay()
 	Super::BeginPlay();
 	
     SetupLocalPlayerInputByEnhancedInput();
+
+    m_sInitialLocation = GetActorLocation();
+    m_sInitialRotation = GetActorRotation();
 
 }
 
@@ -110,6 +116,14 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
                     &APlayerCharacter::Dash
                 );
             }
+            else if (ActionName == FName("IA_Respawn")) {// リスポーン
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Triggered,
+                    this,
+                    &APlayerCharacter::Respawn
+                );
+            }
         }
     }
 
@@ -145,4 +159,10 @@ void APlayerCharacter::Dash()
 {
     DebugUtil::Print("Trigger");
     MoveForward(m_fDashSpeed);
+}
+
+void APlayerCharacter::Respawn()
+{
+    SetActorLocation(m_sInitialLocation);
+    SetActorRotation(m_sInitialRotation);
 }

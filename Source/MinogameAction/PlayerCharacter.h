@@ -39,6 +39,10 @@ protected:
 	// MoveForwardに速めの引数を渡して実行
 	void Dash();
 
+	// Respawn,BeginPlayの時の座標と回転に戻す
+	void Respawn();
+
+
 
 
 
@@ -52,6 +56,10 @@ protected:
 protected:
 	float m_fSpeed;
 	float m_fDashSpeed;
+
+	// 最初の位置と回転を保存
+	FVector m_sInitialLocation;
+	FRotator m_sInitialRotation;
 
 
 };
