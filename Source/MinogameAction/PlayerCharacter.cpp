@@ -20,6 +20,9 @@ APlayerCharacter::APlayerCharacter()
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+    m_fSpeed = 0.1f;
+    m_fDashSpeed = m_fSpeed * 10.0f;
+
 }
 
 // Called when the game starts or when spawned
@@ -70,10 +73,6 @@ void APlayerCharacter::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 
 
-    float speed = 1.0f;
-    MoveForward(speed);
-    FString Str = FString("");
-    Str += FString::FromInt(speed);
 
     DebugUtil::PrintPushedControllerButton(GetController());
 }
@@ -94,12 +93,21 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
     if (EnhancedInput) {
         const TArray<FEnhancedActionKeyMapping>& Mappings = m_pIMCPlayer->GetMappings();
         for (const FEnhancedActionKeyMapping& Mapping : Mappings) {
-            if (Mapping.Action->GetFName() == FName("IA_Jump")) {
+            FName ActionName = Mapping.Action->GetFName();
+            if (ActionName == FName("IA_Jump")) {// ジャンプ
                 EnhancedInput->BindAction(
                     Mapping.Action,
                     ETriggerEvent::Started,
                     this,
                     &Super::Jump
+                );
+            }
+            else if (ActionName == FName("IA_Dash")) {// ダッシュ
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Triggered,
+                    this,
+                    &APlayerCharacter::Dash
                 );
             }
         }
@@ -133,3 +141,8 @@ void APlayerCharacter::MoveForward(float Value)
 270°	(0, -1, 0)
 */
 
+void APlayerCharacter::Dash()
+{
+    DebugUtil::Print("Trigger");
+    MoveForward(m_fDashSpeed);
+}

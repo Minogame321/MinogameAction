@@ -36,6 +36,10 @@ protected:
 	// Value:移動量
 	void MoveForward(float Value);
 
+	// MoveForwardに速めの引数を渡して実行
+	void Dash();
+
+
 
 
 
@@ -44,4 +48,10 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> m_pIMCPlayer;
+
+protected:
+	float m_fSpeed;
+	float m_fDashSpeed;
+
+
 };
