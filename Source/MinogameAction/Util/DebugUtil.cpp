@@ -5,6 +5,7 @@ namespace DebugUtil
 {
 	void Print(const FString& Msg)
 	{
+#if !UE_BUILD_SHIPPING
 		if (GEngine) {
 			GEngine->AddOnScreenDebugMessage(
 				-1,
@@ -13,14 +14,14 @@ namespace DebugUtil
 				Msg
 			);
 		}
+#endif
 	}
-
-
-
 
 
 	void PrintPushedControllerButton(AController* pController)
 	{
+#if !UE_BUILD_SHIPPING
+
 		if (!pController) {
 			Print("Assert DebugUtil PrintPushedControllerButton");
 			return;
@@ -35,8 +36,15 @@ namespace DebugUtil
 				DebugUtil::PrintWithArg(TEXT("Pressed: %s"), *ButtonKey.ToString());
 			}
 		}
+#endif
+	}
 
-
+	void Assert(bool bnotAssert, const FString AssertString)
+	{
+#if !UE_BUILD_SHIPPING
+		ensure(bnotAssert);
+		Print(AssertString);
+#endif
 	}
 }
 

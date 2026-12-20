@@ -5,6 +5,9 @@
 #include "PlayerCharacter.h"
 #include "Util/DebugUtil.h"
 
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+
 // 入力のinclude
 #include "PlayerController/BasePlayerController.h"
 #include "EnhancedInputComponent.h"
@@ -38,14 +41,18 @@ void APlayerCharacter::BeginPlay()
     m_sInitialLocation = GetActorLocation();
     m_sInitialRotation = GetActorRotation();
 
+    m_pSpringArm = FindComponentByClass<USpringArmComponent>();
+
+
 }
 
 void APlayerCharacter::SetupLocalPlayerInputByEnhancedInput()
 {
+
     // 操作に関わるのでPlayerControllerを取得する
     ABasePlayerController* pPlayerController = Cast<ABasePlayerController>(GetController());
     if (!pPlayerController) {
-        DebugUtil::Print("APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
+        DebugUtil::Assert(false, "APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
         return;
     }
 
@@ -54,12 +61,12 @@ void APlayerCharacter::SetupLocalPlayerInputByEnhancedInput()
     // 2Pでやってるときの区別はここでする
     ULocalPlayer* pLocalPlayer = pPlayerController->GetLocalPlayer();
     if (!pLocalPlayer) {
-        DebugUtil::Print("APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
+        DebugUtil::Assert(false, "APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
         return;
     }
 
     if (!m_pIMCPlayer) {
-        DebugUtil::Print("APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
+        DebugUtil::Assert(false, "APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
         return;
     }
 
@@ -124,6 +131,14 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
                     &APlayerCharacter::Respawn
                 );
             }
+            else if (ActionName == FName("IA_Camera")) {// カメラ回転
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Triggered,
+                    this,
+                    &APlayerCharacter::RotateCamera
+                );
+            }
         }
     }
 
@@ -165,4 +180,32 @@ void APlayerCharacter::Respawn()
 {
     SetActorLocation(m_sInitialLocation);
     SetActorRotation(m_sInitialRotation);
+}
+
+void APlayerCharacter::RotateCamera(const FInputActionValue& Value)
+{
+    if (!m_pSpringArm) {
+        DebugUtil::Assert(false, "No Camera!");
+        return;
+    }
+    
+    // ValueをFVector2Dに(FInputActionValueはTemplateで取得関数が書かれてるので
+    // この形に慣れるしかない)
+    const FVector2D StickValue = Value.Get<FVector2D>();
+
+
+    // 感度
+    const float Sensitivity = 2.0f;
+
+    // 回転度合計算
+    FRotator CameraRotation = m_pSpringArm->GetRelativeRotation();
+    CameraRotation.Yaw += StickValue.X * Sensitivity;
+    CameraRotation.Pitch -= StickValue.Y * Sensitivity;
+
+    // 回転制限
+    CameraRotation.Pitch = FMath::Clamp(CameraRotation.Pitch, -80.0f, 20.0f);
+
+    // 回転反映
+    m_pSpringArm->SetRelativeRotation(CameraRotation);
+
 }

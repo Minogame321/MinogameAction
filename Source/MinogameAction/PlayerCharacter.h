@@ -8,6 +8,9 @@
 
 class UInputAction;
 class UInputMappingContext;
+class UCameraComponent;
+class USpringArmComponent;
+struct FInputActionValue;
 
 UCLASS()
 class MINOGAMEACTION_API APlayerCharacter : public ACharacter
@@ -42,6 +45,10 @@ protected:
 	// Respawn,BeginPlayの時の座標と回転に戻す
 	void Respawn();
 
+	// UCameraComponentを探してそれを回転させる
+	void RotateCamera(const FInputActionValue& Value);
+
+
 
 
 
@@ -52,6 +59,10 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> m_pIMCPlayer;
+
+	TObjectPtr<USpringArmComponent> m_pSpringArm;
+
+
 
 protected:
 	float m_fSpeed;
