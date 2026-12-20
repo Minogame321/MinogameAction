@@ -11,4 +11,11 @@ namespace DebugUtil
 		const FColor& Color = FColor::MakeRandomColor(),
 		int InKey = -1
 	);
+
+	void Print(
+		const FString& Msg,
+		const FString arg,
+		const FColor& Color = FColor::MakeRandomColor(),
+		int InKey = -1
+	);
 }

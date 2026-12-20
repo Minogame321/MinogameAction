@@ -252,7 +252,6 @@ C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\UnrealEdito
 /I ..\Intermediate\Build\Win64\UnrealEditor\Inc\AnimationDataController
 /I Developer\AnimationDataController\Public
 /I C:\Users\takku\Unreal_Engine\MinogameAction\Intermediate\Build\Win64\UnrealEditor\Inc\MinogameAction
-/I C:\Users\takku\Unreal_Engine\MinogameAction\Source\MinogameAction
 /I C:\Users\takku\Unreal_Engine\MinogameAction\Source
 /I ..\Intermediate\Build\Win64\UnrealEditor\Inc\AugmentedReality
 /I Runtime\AugmentedReality\Public

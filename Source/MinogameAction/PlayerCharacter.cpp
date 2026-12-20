@@ -1,8 +1,18 @@
+	void Jump();
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
 #include "PlayerCharacter.h"
 #include "Util/DebugUtil.h"
+
+// 入力のinclude
+#include "PlayerController/BasePlayerController.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+#include "InputActionValue.h"
+#include "GameFramework/Controller.h" 
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -17,7 +27,37 @@ void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	
+    SetupLocalPlayerInputByEnhancedInput();
+
 }
+
+void APlayerCharacter::SetupLocalPlayerInputByEnhancedInput()
+{
+    // 操作に関わるのでPlayerControllerを取得する
+    ABasePlayerController* pPlayerController = Cast<ABasePlayerController>(GetController());
+    if (!pPlayerController) {
+        DebugUtil::Print("APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
+        return;
+    }
+
+
+    // PlayerControllerの次に操作を受け取るのはLocalPlayer
+    // 2Pでやってるときの区別はここでする
+    ULocalPlayer* pLocalPlayer = pPlayerController->GetLocalPlayer();
+    if (!pLocalPlayer) {
+        DebugUtil::Print("APlayerCharacter::SetupLocalPlayerInputByEnhancedInputでアサート!");
+        return;
+    }
+
+    // 最後にEnhancedInput
+    UEnhancedInputLocalPlayerSubsystem* pSubsystem =
+        pLocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>();
+
+    if (pSubsystem) {
+        pSubsystem->AddMappingContext(m_pIMCPlayer, 0);
+    }
+}
+
 
 // Called every frame
 void APlayerCharacter::Tick(float DeltaTime)
@@ -29,13 +69,32 @@ void APlayerCharacter::Tick(float DeltaTime)
     MoveForward(speed);
     FString Str = FString("");
     Str += FString::FromInt(speed);
-    DebugUtil::Print(Str);
+
+    APlayerController* PC = Cast<APlayerController>(GetController());
+    if (!PC) return;
 }
 
 // Called to bind functionality to input
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+    if (m_pIAJump == nullptr)
+    {
+        UE_LOG(LogTemp, Error, TEXT("IA_Jump is NULL"));
+    }
+
+    // Jumpアクションが来たらジャンプ
+    UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+    if (EnhancedInput)
+    {
+        EnhancedInput->BindAction(
+            m_pIAJump,
+            ETriggerEvent::Started,
+            this,
+            &Super::Jump
+        );
+    }
 
 }
 
@@ -64,3 +123,4 @@ void APlayerCharacter::MoveForward(float Value)
 180°	(-1, 0, 0)
 270°	(0, -1, 0)
 */
+
