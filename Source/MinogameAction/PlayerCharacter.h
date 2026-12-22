@@ -35,9 +35,15 @@ protected:
 	// LocalPlayerの入力設定に、m_pIMCPlayerを追加する
 	void SetupLocalPlayerInputByEnhancedInput();
 
+	// 入力方向に回転して、その後まっすぐ進む
+	void Move(const FInputActionValue& Value);
+
 	// 向いてる方向に勅撰する処理
 	// Value:移動量
 	void MoveForward(float Value);
+
+	void MoveDirection(FVector Direction, float Value);
+
 
 	// MoveForwardに速めの引数を渡して実行
 	void Dash();

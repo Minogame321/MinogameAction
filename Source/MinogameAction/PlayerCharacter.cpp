@@ -17,6 +17,7 @@
 #include "InputActionValue.h"
 #include "GameFramework/Controller.h" 
 
+#include "GameFramework/CharacterMovementComponent.h"
 // Sets default values
 APlayerCharacter::APlayerCharacter()
 {
@@ -28,6 +29,12 @@ APlayerCharacter::APlayerCharacter()
 
     m_sInitialLocation = FVector::ZeroVector;
     m_sInitialRotation = FRotator::ZeroRotator;
+
+    // 手動でキャラクターを回転させる
+    GetCharacterMovement()->bOrientRotationToMovement = false;
+
+    // ControllerのYawによる回転も無効化
+    bUseControllerRotationYaw = false;
 
 }
 
@@ -139,16 +146,66 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
                     &APlayerCharacter::RotateCamera
                 );
             }
+            else if (ActionName == FName("IA_Move")) {// 移動
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Triggered,
+                    this,
+                    &APlayerCharacter::Move
+                );
+            }
         }
     }
 
 }
 
+void APlayerCharacter::Move(const FInputActionValue& Value)
+{
+    const FVector2D StickValue = Value.Get<FVector2D>();
+
+    if (!Controller) {
+        return;
+    }
+
+    // カメラのYawを取得
+    const FRotator ControlRotation = m_pSpringArm->GetRelativeRotation();
+    const FRotator YawRotation(0.0f, ControlRotation.Yaw, 0.0f);
+
+    // カメラ前方向を示す単位ベクトル
+    const FVector ForwardDirection =
+        FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+
+    // カメラ横方向の単位ベクトル
+    const FVector RightDirection =
+        FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
+
+    // スティックを傾けている方向に伸ばす
+    FVector MoveDirection =
+        ForwardDirection * -StickValue.Y +
+        RightDirection * StickValue.X;
+
+    if (!MoveDirection.IsNearlyZero())
+    {
+        MoveDirection.Normalize();
+
+        // 移動
+        AddMovementInput(MoveDirection, 1.0f);
+
+        // モデルの相対回転(スケルタルメッシュにたまに補正が必要)
+        FRotator TargetRotation = MoveDirection.Rotation();
+        TargetRotation.Yaw -= 90.0f;
+
+        // モデルだけ回転
+        GetMesh()->SetRelativeRotation(
+            TargetRotation
+        );
+    }
+}
 void APlayerCharacter::MoveForward(float Value)
 {
     if (Controller && Value != 0.0f) {
         // キャラクタの向きが得られる
-        const FRotator Rotation = Controller->GetControlRotation();
+        const FRotator Rotation = GetActorRotation();
 
         // 進行方向の決定はYawだけ見られればOK
         const FRotator YawRotation(0.0f, Rotation.Yaw, 0.0f);
@@ -169,6 +226,17 @@ void APlayerCharacter::MoveForward(float Value)
 180°	(-1, 0, 0)
 270°	(0, -1, 0)
 */
+
+
+void APlayerCharacter::MoveDirection(FVector Direction, float Value)
+{
+    if (Controller && Value != 0.0f) {
+        // キャラクタの向きが得られる
+
+
+        AddMovementInput(Direction, Value);
+    }
+}
 
 void APlayerCharacter::Dash()
 {
