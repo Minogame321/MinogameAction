@@ -24,17 +24,13 @@ APlayerCharacter::APlayerCharacter()
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-    m_fSpeed = 0.1f;
-    m_fDashSpeed = m_fSpeed * 10.0f;
+    m_fBaseSpeed = 200.0f;
+    m_fDashSpeed = m_fBaseSpeed * 3.0f;
+
 
     m_sInitialLocation = FVector::ZeroVector;
     m_sInitialRotation = FRotator::ZeroRotator;
 
-    // 手動でキャラクターを回転させる
-    GetCharacterMovement()->bOrientRotationToMovement = false;
-
-    // ControllerのYawによる回転も無効化
-    bUseControllerRotationYaw = false;
 
 }
 
@@ -50,7 +46,8 @@ void APlayerCharacter::BeginPlay()
 
     m_pSpringArm = FindComponentByClass<USpringArmComponent>();
 
-
+    // 初期化が必要
+    GetCharacterMovement()->MaxWalkSpeed = m_fBaseSpeed;
 }
 
 void APlayerCharacter::SetupLocalPlayerInputByEnhancedInput()
@@ -92,9 +89,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-
-
-    DebugUtil::PrintPushedControllerButton(GetController());
+    // 基本歩き
 }
 
 // Called to bind functionality to input
@@ -128,6 +123,13 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
                     ETriggerEvent::Triggered,
                     this,
                     &APlayerCharacter::Dash
+                );
+
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Completed,
+                    this,
+                    &APlayerCharacter::DashEnd
                 );
             }
             else if (ActionName == FName("IA_Respawn")) {// リスポーン
@@ -240,9 +242,14 @@ void APlayerCharacter::MoveDirection(FVector Direction, float Value)
 
 void APlayerCharacter::Dash()
 {
-    DebugUtil::Print("Trigger");
-    MoveForward(m_fDashSpeed);
+    GetCharacterMovement()->MaxWalkSpeed = m_fDashSpeed;
 }
+
+void APlayerCharacter::DashEnd()
+{
+    GetCharacterMovement()->MaxWalkSpeed = m_fBaseSpeed;
+}
+
 
 void APlayerCharacter::Respawn()
 {

@@ -45,8 +45,12 @@ protected:
 	void MoveDirection(FVector Direction, float Value);
 
 
-	// MoveForwardに速めの引数を渡して実行
+	// m_fSpeedをm_fDashSpeedに
 	void Dash();
+
+	// m_fSpeedをm_fBaseSpeedに
+	void DashEnd();
+
 
 	// Respawn,BeginPlayの時の座標と回転に戻す
 	void Respawn();
@@ -71,8 +75,11 @@ protected:
 
 
 protected:
-	float m_fSpeed;
+	// 歩く速度
+	float m_fBaseSpeed;
+	// ダッシュする時の速度
 	float m_fDashSpeed;
+
 
 	// 最初の位置と回転を保存
 	FVector m_sInitialLocation;

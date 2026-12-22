@@ -24,8 +24,10 @@ APlayerCharacter::APlayerCharacter()
  	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
-    m_fSpeed = 0.1f;
-    m_fDashSpeed = m_fSpeed * 10.0f;
+    m_fBaseSpeed = 5.0f;
+    m_fSpeed = m_fBaseSpeed;
+    m_fDashSpeed = m_fBaseSpeed * 2.0f;
+
 
     m_sInitialLocation = FVector::ZeroVector;
     m_sInitialRotation = FRotator::ZeroRotator;
@@ -92,9 +94,7 @@ void APlayerCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-
-
-    DebugUtil::PrintPushedControllerButton(GetController());
+    // 基本歩き
 }
 
 // Called to bind functionality to input
@@ -129,6 +129,13 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
                     this,
                     &APlayerCharacter::Dash
                 );
+
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Completed,
+                    this,
+                    &APlayerCharacter::DashEnd
+                );
             }
             else if (ActionName == FName("IA_Respawn")) {// リスポーン
                 EnhancedInput->BindAction(
@@ -161,28 +168,46 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 void APlayerCharacter::Move(const FInputActionValue& Value)
 {
-    FVector2D StickValue = Value.Get<FVector2D>();
+    const FVector2D StickValue = Value.Get<FVector2D>();
 
+    if (!Controller) {
+        return;
+    }
 
     // カメラのYawを取得
-    const FRotator CameraRotation = m_pSpringArm->GetComponentRotation();
-    const FRotator YawRotation(0.0f, CameraRotation.Yaw, 0.0f);
+    const FRotator ControlRotation = m_pSpringArm->GetRelativeRotation();
+    const FRotator YawRotation(0.0f, ControlRotation.Yaw, 0.0f);
 
-    // カメラ基準の前方向・右方向
-    const FVector Forward =
+    // カメラ前方向を示す単位ベクトル
+    const FVector ForwardDirection =
         FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
 
-    const FVector Right =
+    // カメラ横方向の単位ベクトル
+    const FVector RightDirection =
         FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
-    // 移動方向
-    const FVector Direction =
-        (Forward * StickValue.Y + Right * StickValue.X).GetSafeNormal();
+    // スティックを傾けている方向に伸ばす
+    FVector MoveDirection =
+        ForwardDirection * -StickValue.Y +
+        RightDirection * StickValue.X;
 
-    // 移動入力
-    MoveDirection(Direction, StickValue.Size());
+    if (!MoveDirection.IsNearlyZero())
+    {
+        MoveDirection.Normalize();
+
+        // 移動
+        AddMovementInput(MoveDirection, m_fSpeed);
+
+        // モデルの相対回転(スケルタルメッシュにたまに補正が必要)
+        FRotator TargetRotation = MoveDirection.Rotation();
+        TargetRotation.Yaw -= 90.0f;
+
+        // モデルだけ回転
+        GetMesh()->SetRelativeRotation(
+            TargetRotation
+        );
+    }
 }
-
 void APlayerCharacter::MoveForward(float Value)
 {
     if (Controller && Value != 0.0f) {
@@ -222,9 +247,14 @@ void APlayerCharacter::MoveDirection(FVector Direction, float Value)
 
 void APlayerCharacter::Dash()
 {
-    DebugUtil::Print("Trigger");
-    MoveForward(m_fDashSpeed);
+    m_fSpeed = m_fDashSpeed;
 }
+
+void APlayerCharacter::DashEnd()
+{
+    m_fSpeed = m_fBaseSpeed;
+}
+
 
 void APlayerCharacter::Respawn()
 {
