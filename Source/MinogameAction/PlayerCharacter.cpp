@@ -198,9 +198,7 @@ void APlayerCharacter::Move(const FInputActionValue& Value)
         TargetRotation.Yaw -= 90.0f;
 
         // モデルだけ回転
-        GetMesh()->SetRelativeRotation(
-            TargetRotation
-        );
+        GetMesh()->SetRelativeRotation(TargetRotation);
     }
 }
 void APlayerCharacter::MoveForward(float Value)
