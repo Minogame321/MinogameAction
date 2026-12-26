@@ -366,3 +366,22 @@ FodyWeavers.xsd
 
 Content/PaperNinja_Resource_1_1_0.zip
 *.zip
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
