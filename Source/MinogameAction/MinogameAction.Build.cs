@@ -8,6 +8,19 @@ public class MinogameAction : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "HeadMountedDisplay","Slate","SlateCore", "EnhancedInput" });
+		PublicDependencyModuleNames.AddRange(
+			new string[] { 
+				"Core", 
+				"CoreUObject", 
+				"Engine", 
+				"InputCore", 
+				"HeadMountedDisplay",
+				"Slate",
+				"SlateCore",
+				"EnhancedInput",
+                "AIModule",
+				"NavigationSystem"
+            }
+			);
 	}
 }
