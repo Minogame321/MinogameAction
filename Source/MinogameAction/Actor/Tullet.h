@@ -5,10 +5,14 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "GameFramework/RotatingMovementComponent.h"
+#include "Math/Color.h"
 #include "Tullet.generated.h"
 
 class URotatingMovementComponent;
 class UStaticMeshComponent;
+class UTimelineComponent;
+class UCurveFloat;
+class ABullet;
 
 UCLASS()
 class MINOGAMEACTION_API ATullet : public AActor
@@ -27,11 +31,38 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	// m_pTimelineによって走るTick,タイムラインの値を随時読み取る
+	UFUNCTION()
+	void TimeLineTick(float fValue);
+
+	UFUNCTION()
+	void TimeLineColorTick(FLinearColor Color);
 
 protected:
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
-	TObjectPtr<URotatingMovementComponent> m_pRotatingComponent;
+	// 弾発射処理、行って以上のBarrel速度で発射
+	UFUNCTION()
+	void GenerateBullet();
+
+protected:
 
 	UPROPERTY(VisibleAnywhere)
-	TObjectPtr<UStaticMeshComponent> m_pSMTulletBullet;
+	TObjectPtr<UStaticMeshComponent> m_pSMTulletBarrel;
+
+	UPROPERTY()
+	TObjectPtr<UTimelineComponent> m_pTimeline;
+
+	UPROPERTY(EditAnywhere, Category = "Timeline")
+	TObjectPtr<UCurveFloat> m_pBarretSppedCurve = nullptr;
+	UPROPERTY(EditAnywhere, Category = "Timeline")
+	TObjectPtr<UCurveLinearColor> m_pBulletColorCurve = nullptr;
+
+	// 生成する弾クラス
+	UPROPERTY(EditAnywhere, Category = "SpawnBullet")
+	TSubclassOf<ABullet> m_pBulletClass;
+
+protected:
+	FLinearColor m_sBulletColor = FLinearColor(0,0,0,0);
+	float m_fBulletSpeed = 0.f;
+	FTimerHandle m_sTimerHandle;
+
 };

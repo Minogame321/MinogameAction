@@ -2,6 +2,7 @@
 
 
 #include "Bullet.h"
+#include "Materials/MaterialInterface.h"
 
 // Sets default values
 ABullet::ABullet()
@@ -37,4 +38,15 @@ void ABullet::MoveStraight(float DeltaTime)
 	SetActorLocation(sLocation);
 }
 
-
+void ABullet::SetColor(FLinearColor Color)
+{
+	UStaticMeshComponent* pSMComp = FindComponentByClass<UStaticMeshComponent>();
+	if (!pSMComp) {
+		return;
+	}
+	UMaterialInstanceDynamic* pMaterial = pSMComp->CreateAndSetMaterialInstanceDynamic(0);
+	if (!pMaterial) {
+		return;
+	}
+	pMaterial->SetVectorParameterValue(TEXT("Color"), Color);
+}

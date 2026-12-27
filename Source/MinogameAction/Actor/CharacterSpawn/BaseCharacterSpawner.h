@@ -14,6 +14,7 @@ public:
     ABaseCharacterSpawner();
     virtual void BeginPlay() override;
 
+protected:
     // 生成する敵クラス（BP_Enemyを指定）
     UPROPERTY(EditInstanceOnly, Category = "Spawn")
     TSubclassOf<ACharacter> m_pCharacterClass;

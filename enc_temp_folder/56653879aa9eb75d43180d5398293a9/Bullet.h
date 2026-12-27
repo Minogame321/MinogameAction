@@ -4,25 +4,29 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "../Interface/ItemInterface.h"
-#include "BaseItem.generated.h"
+#include "Bullet.generated.h"
 
 UCLASS()
-class MINOGAMEACTION_API ABaseItem 
-	: public AActor
-	, public IItemInterface
+class MINOGAMEACTION_API ABullet : public AActor
 {
 	GENERATED_BODY()
 	
 public:	
 	// Sets default values for this actor's properties
-	ABaseItem();
+	ABullet();
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	void PlayerInteraction() override;
+	// 向いてる方向にfMoveAmoutだけ進む
+	virtual void MoveStraight(float DeltaTime);
 
+public:	
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+
+protected:
+	float fMoveAmout = 100.0f;
 
 };

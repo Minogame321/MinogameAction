@@ -22,11 +22,13 @@ protected:
 	// 向いてる方向にfMoveAmoutだけ進む
 	virtual void MoveStraight(float DeltaTime);
 
-public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+public:
+	void SetColor(FLinearColor Color);
+
 protected:
-	float fMoveAmout = 100.0f;
+	float fMoveAmout = 650.0f;
 
 };
