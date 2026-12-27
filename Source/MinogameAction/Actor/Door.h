@@ -45,8 +45,7 @@ protected:
 	TObjectPtr<UStaticMeshComponent> m_pLeftDoor = nullptr;
 	TObjectPtr<UStaticMeshComponent> m_pRightDoor = nullptr;
 
-	UPROPERTY(EditAnywhere, Category = "MoveAmount")
-	float m_fDoorMoveAmount = 20.f;
+	float m_fDoorMoveAmount = 5.f;
 	bool m_bOpen = false;// ドアの開閉状況
 	bool m_bWasPlaying = false;// アニメーション再生中か
 
