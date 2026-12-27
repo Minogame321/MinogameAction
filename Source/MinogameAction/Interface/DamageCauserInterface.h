@@ -2,11 +2,13 @@
 #include "DamageCauserInterface.generated.h"
 
 UINTERFACE(MinimalAPI)
+// 触れたActorにダメージを与えるインターフェイス
 class UDamageCauserInterface : public UInterface
 {
     GENERATED_BODY()
 };
 
+// 触れたActorにダメージを与えるインターフェイス
 class IDamageCauserInterface
 {
     GENERATED_BODY()

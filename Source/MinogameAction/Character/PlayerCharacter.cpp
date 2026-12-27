@@ -3,13 +3,13 @@
 
 
 #include "PlayerCharacter.h"
-#include "Util/DebugUtil.h"
+#include "../Util/DebugUtil.h"
 
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 
 // 入力のinclude
-#include "PlayerController/BasePlayerController.h"
+#include "../PlayerController/BasePlayerController.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputAction.h"
@@ -19,9 +19,11 @@
 
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
-#include "Util/ComponentCollector.h"
+#include "../Util/ComponentCollector.h"
 
-#include "Interface/DamageCauserInterface.h"
+#include "../Interface/DamageCauserInterface.h"
+#include "../Interface/OnOffInterface.h"
+
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -312,9 +314,14 @@ void APlayerCharacter::OnBeginOverlap(
     if (!OtherActor) {
         return;
     }
-
-    if (IDamageCauserInterface* pCauser = Cast<IDamageCauserInterface>(OtherActor)) {
-        pCauser->DamageProcess(this);
+    
+    if (IDamageCauserInterface* pCauserActor = Cast<IDamageCauserInterface>(OtherActor)) {
+        // ダメージ与える系の奴と接触した時
+        pCauserActor->DamageProcess(this);
+    }
+    else if (IOnOffInterface* pSwitchActor = Cast<IOnOffInterface>(OtherActor)) {
+        // スイッチ切り替える系の奴と接触した時
+        pSwitchActor->ChangeFlag();
     }
 }
 
