@@ -1,7 +1,3 @@
-	void Jump();
-// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "PlayerCharacter.h"
 #include "../Util/DebugUtil.h"
 
@@ -17,12 +13,7 @@
 #include "InputActionValue.h"
 #include "GameFramework/Controller.h" 
 
-#include "GameFramework/CharacterMovementComponent.h"
-#include "Components/CapsuleComponent.h"
-#include "../Util/ComponentCollector.h"
-
-#include "../Interface/DamageCauserInterface.h"
-#include "../Interface/OnOffInterface.h"
+#include "GameFramework/CharacterMovementComponent.h" 
 
 
 // Sets default values
@@ -35,38 +26,20 @@ APlayerCharacter::APlayerCharacter()
     m_fDashSpeed = m_fBaseSpeed * 3.0f;
 
 
-    m_sInitialLocation = FVector::ZeroVector;
-    m_sInitialRotation = FRotator::ZeroRotator;
-
-
 }
 
 // Called when the game starts or when spawned
 void APlayerCharacter::BeginPlay()
 {
+	// Overlapバインドと初期位置保存はBase側でやる
 	Super::BeginPlay();
-	
-    SetupLocalPlayerInputByEnhancedInput();
 
-    m_sInitialLocation = GetActorLocation();
-    m_sInitialRotation = GetActorRotation();
+    SetupLocalPlayerInputByEnhancedInput();
 
     // 一つしかないはず
     m_pSpringArm = FindComponentByClass<USpringArmComponent>();
 
-    // 一つしかないはず。
-    m_pSpringArm = FindComponentByClass<USpringArmComponent>();
-
-
-    // 初期化が必要
     GetCharacterMovement()->MaxWalkSpeed = m_fBaseSpeed;
-
-    // 自分のコリジョンコンポーネントに衝突イベントバインド
-    // 現状カプセルコンポーネントは一つか
-    m_pCapsuleComponent = FindComponentByClass<UCapsuleComponent>();
-    if (m_pCapsuleComponent) {
-        m_pCapsuleComponent->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnBeginOverlap);
-    }
 }
 
 void APlayerCharacter::SetupLocalPlayerInputByEnhancedInput()
@@ -216,8 +189,8 @@ void APlayerCharacter::Move(const FInputActionValue& Value)
         FRotator TargetRotation = MoveDirection.Rotation();
         TargetRotation.Yaw -= 90.0f;
 
-// モデルだけ回転
-GetMesh()->SetRelativeRotation(TargetRotation);
+        // モデルだけ回転
+        GetMesh()->SetRelativeRotation(TargetRotation);
     }
 }
 void APlayerCharacter::MoveForward(float Value)
@@ -268,12 +241,6 @@ void APlayerCharacter::DashEnd()
 }
 
 
-void APlayerCharacter::Respawn()
-{
-    SetActorLocation(m_sInitialLocation);
-    SetActorRotation(m_sInitialRotation);
-}
-
 void APlayerCharacter::RotateCamera(const FInputActionValue& Value)
 {
     if (!m_pSpringArm) {
@@ -302,37 +269,4 @@ void APlayerCharacter::RotateCamera(const FInputActionValue& Value)
 
 }
 
-void APlayerCharacter::OnBeginOverlap(
-    UPrimitiveComponent* OverlappedComp,
-    AActor* OtherActor,
-    UPrimitiveComponent* OtherComp,
-    int32 OtherBodyIndex,
-    bool bFromSweep,
-    const FHitResult& SweepResult
-)
-{
-    if (!OtherActor) {
-        return;
-    }
-    
-    if (IDamageCauserInterface* pCauserActor = Cast<IDamageCauserInterface>(OtherActor)) {
-        // ダメージ与える系の奴と接触した時
-        pCauserActor->DamageProcess(this);
-    }
-    else if (IOnOffInterface* pSwitchActor = Cast<IOnOffInterface>(OtherActor)) {
-        // スイッチ切り替える系の奴と接触した時
-        pSwitchActor->ChangeFlag();
-    }
-}
-
-float APlayerCharacter::TakeDamage(
-    float DamageAmount,
-    FDamageEvent const& DamageEvent,
-    AController* EventInstigator,
-    AActor* DamageCauser
-)
-{
-    DebugUtil::Print("Death!");
-    Respawn();
-    return DamageAmount;
-}
+// OnBeginOverlap / TakeDamage / Respawn はBaseCharacter側

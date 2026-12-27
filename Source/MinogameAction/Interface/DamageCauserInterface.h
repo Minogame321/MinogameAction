@@ -1,19 +1,22 @@
 #pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/Interface.h"
 #include "DamageCauserInterface.generated.h"
+
+class AActor;
 
 UINTERFACE(MinimalAPI)
 // 触れたActorにダメージを与えるインターフェイス
 class UDamageCauserInterface : public UInterface
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 };
 
-// 触れたActorにダメージを与えるインターフェイス
 class IDamageCauserInterface
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 
 public:
-    // ダメージ与える側が皆持ってるクラス
-    virtual void DamageProcess(AActor* pReceiver) = 0;
+	virtual void DamageProcess(AActor* pReceiver) = 0;
 };

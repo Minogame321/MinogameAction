@@ -1,21 +1,20 @@
 #pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/Interface.h"
 #include "OnOffInterface.generated.h"
 
-
 UINTERFACE(MinimalAPI)
-// 触れたActorにダメージを与えるインターフェイス
+// 触れたらON/OFFを切り替えるインターフェイス
 class UOnOffInterface : public UInterface
 {
-    GENERATED_BODY()
+	GENERATED_BODY()
 };
-
 
 class IOnOffInterface
 {
-    GENERATED_BODY()
-
+	GENERATED_BODY()
 
 public:
-    // ダメージ与える側が皆持ってるクラス
-    virtual void ChangeFlag() = 0;
+	virtual void ChangeFlag() = 0;
 };
