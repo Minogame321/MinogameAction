@@ -162,8 +162,8 @@ void APlayerCharacter::Move(const FInputActionValue& Value)
     }
 
     // カメラのYawを取得
-    const FRotator ControlRotation = m_pSpringArm->GetRelativeRotation();
-    const FRotator YawRotation(0.0f, ControlRotation.Yaw, 0.0f);
+    const FRotator CameraRotation = m_pSpringArm->GetComponentRotation();
+    const FRotator YawRotation(0.0f, CameraRotation.Yaw, 0.0f);
 
     // カメラ前方向を示す単位ベクトル
     const FVector ForwardDirection =
@@ -185,12 +185,11 @@ void APlayerCharacter::Move(const FInputActionValue& Value)
         // 移動
         AddMovementInput(MoveDirection, 1.0f);
 
-        // モデルの相対回転(スケルタルメッシュにたまに補正が必要)
         FRotator TargetRotation = MoveDirection.Rotation();
         TargetRotation.Yaw -= 90.0f;
 
-        // モデルだけ回転
-        GetMesh()->SetRelativeRotation(TargetRotation);
+        // モデルだけ回転（ワールド基準）
+        GetMesh()->SetWorldRotation(TargetRotation);
     }
 }
 void APlayerCharacter::MoveForward(float Value)
