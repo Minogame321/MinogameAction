@@ -2,6 +2,7 @@
 #include "Components/BoxComponent.h"
 #include "../Util/ComponentCollector.h"
 #include "../Util/DebugUtil.h"
+#include "../Interface/SwitchableInterface.h"
 
 
 
@@ -15,12 +16,40 @@ AFloorSwitch::~AFloorSwitch()
 {
 }
 
-
-
 void AFloorSwitch::ChangeFlag()
 {
 	m_bFlag = !m_bFlag;
 	ChangeColor();
+}
+
+void AFloorSwitch::OnPushed()
+{
+
+	ISwitchableInterface* pTargetSwitchableActor = Cast<ISwitchableInterface>(m_pTargetActor);
+	if (pTargetSwitchableActor) {
+		ChangeFlagAndSwitchableActor(pTargetSwitchableActor);
+	}
+	else {
+		ChangeFlag();
+	}
+}
+
+void AFloorSwitch::ChangeFlagAndSwitchableActor(ISwitchableInterface* pTargetSwitchableActor)
+{
+	// そもそもない
+	if (!pTargetSwitchableActor) {
+		return;
+	}
+
+	// 対象Actor変化中は状態かえない
+	if (pTargetSwitchableActor->IsSwitching()) {
+		DebugUtil::Print("Playing!");
+		return;
+	}
+
+	// ここまで来たら変える
+	ChangeFlag();
+	pTargetSwitchableActor->OnSwitchChanged(m_bFlag);
 }
 
 void AFloorSwitch::ChangeColor()

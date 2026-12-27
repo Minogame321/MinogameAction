@@ -20,10 +20,6 @@ ATullet::ATullet()
 
 }
 
-ATullet::~ATullet()
-{
-    GetWorldTimerManager().ClearTimer(m_sTimerHandle);
-}
 
 // Called when the game starts or when spawned
 void ATullet::BeginPlay()
@@ -70,11 +66,10 @@ void ATullet::BeginPlay()
 }
 
 // Called every frame
-void ATullet::Tick(float DeltaTime)
+void ATullet::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-
-	FRotator CurrentRotation = GetActorRotation();
-
+    GetWorldTimerManager().ClearTimer(m_sTimerHandle);
+    Super::EndPlay(EndPlayReason);
 }
 
 

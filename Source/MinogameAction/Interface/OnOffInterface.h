@@ -16,5 +16,5 @@ class IOnOffInterface
 	GENERATED_BODY()
 
 public:
-	virtual void ChangeFlag() = 0;
+	virtual void OnPushed() = 0;
 };

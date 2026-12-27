@@ -45,7 +45,7 @@ void ABaseCharacter::OnBeginOverlap(
 	}
 	else if (IOnOffInterface* pSwitchActor = Cast<IOnOffInterface>(OtherActor)) {
 		// スイッチ切り替える系の奴と接触した時
-		pSwitchActor->ChangeFlag();
+		pSwitchActor->OnPushed();
 	}
 }
 

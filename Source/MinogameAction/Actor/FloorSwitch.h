@@ -5,7 +5,7 @@
 #include "../Interface/OnOffInterface.h"
 #include "FloorSwitch.generated.h"
 
-
+class ISwitchableInterface;
 
 UCLASS()
 class MINOGAMEACTION_API AFloorSwitch
@@ -21,12 +21,20 @@ public:
 
 	// IDamageCauserInterface
 	// pReceiver:ダメージを受けるクラス
-	void ChangeFlag() override;
+	void OnPushed() override;
+
+	void ChangeFlag();
+
+	void ChangeFlagAndSwitchableActor(ISwitchableInterface* pTargetSwitchableActor);
+
 	void ChangeColor();
 
 
 
 protected:
+	UPROPERTY(EditAnywhere, Category = "TargetActor")
+	TObjectPtr<AActor> m_pTargetActor = nullptr;
+
 	bool m_bFlag = false;
 
 };

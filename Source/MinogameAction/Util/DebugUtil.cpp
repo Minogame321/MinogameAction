@@ -43,7 +43,9 @@ namespace DebugUtil
 	{
 #if !UE_BUILD_SHIPPING
 		ensure(bnotAssert);
-		Print(AssertString);
+		if (!bnotAssert) {// falseならメッセージ
+			Print(AssertString);
+		}
 #endif
 	}
 }

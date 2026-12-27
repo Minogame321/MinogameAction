@@ -158,8 +158,11 @@ void APlayerCharacter::Move(const FInputActionValue& Value)
     const FVector2D StickValue = Value.Get<FVector2D>();
 
     if (!Controller) {
+        DebugUtil::Assert(false, "No Controller");
         return;
     }
+
+
 
     // カメラのYawを取得
     const FRotator CameraRotation = m_pSpringArm->GetComponentRotation();
