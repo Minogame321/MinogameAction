@@ -25,6 +25,7 @@ void ABaseCharacter::BeginPlay()
 	}
 }
 
+
 void ABaseCharacter::OnBeginOverlap(
 	UPrimitiveComponent* OverlappedComp,
 	AActor* OtherActor,

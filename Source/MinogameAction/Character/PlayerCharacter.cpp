@@ -14,7 +14,7 @@
 #include "GameFramework/Controller.h" 
 
 #include "GameFramework/CharacterMovementComponent.h" 
-
+#include "../Interface/ItemInterface.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -269,4 +269,26 @@ void APlayerCharacter::RotateCamera(const FInputActionValue& Value)
 
 }
 
-// OnBeginOverlap / TakeDamage / Respawn はBaseCharacter側
+void APlayerCharacter::OnBeginOverlap(
+    UPrimitiveComponent* OverlappedComp,
+    AActor* OtherActor,
+    UPrimitiveComponent* OtherComp,
+    int32 OtherBodyIndex,
+    bool bFromSweep,
+    const FHitResult& SweepResult
+)
+{
+    Super::OnBeginOverlap(OverlappedComp, OtherActor, OtherComp, OtherBodyIndex, bFromSweep, SweepResult);
+
+
+    if (!OtherActor || OtherActor == this) {
+        return;
+    }
+
+    if (IItemInterface* pItem = Cast<IItemInterface>(OtherActor)) {
+        // ダメージ与える系の奴と接触した時
+        pItem->PlayerInteraction();
+    }
+}
+
+ // TakeDamage / Respawn はBaseCharacter側
