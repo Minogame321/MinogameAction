@@ -1,10 +1,10 @@
 #include "BaseAIController.h"
-// EnemyAIController.cpp
 #include "Engine/TargetPoint.h"
 #include "../../Util/ActorCollector.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "../../Util/DebugUtil.h"
+#include "../../AI/AIRoute/AIRoute.h"
 
 void ABaseAIController::OnPossess(APawn* InPawn)
 {
@@ -19,29 +19,22 @@ void ABaseAIController::OnPossess(APawn* InPawn)
     );
 }
 
-// TP0が必要
 void ABaseAIController::CommandMoveToTargetPoint()
 {
-    // マップ内のTargetPointを全部取得
-    CActorCollector ActorCollector = CActorCollector(EActorType::E_TARGET_POINT);
-
-    APawn* pPawn = GetPawn();
-    if (!pPawn) {
+    // 設定されてないので何もしない
+    if (!m_pAIRoute) {
         return;
     }
+    AActor* pTargetPoint = m_pAIRoute->pGetTargetPoint(m_nRouteIndex);
 
-    // 一番近いターゲットポイント
-    m_pTargetPoint = ActorCollector.CollectNearestActor(pPawn->GetActorLocation());
-    if (!m_pTargetPoint) {// ターゲットポイントはなかった。
+    if (!pTargetPoint) {
+        DebugUtil::Assert(false, "ターゲットポイントが撮れませんでした");
         return;
     }
-
 
     // ナビメッシュ経路で移動（AcceptanceRadius=50cm手前で到着扱い）
-    EPathFollowingRequestResult::Type eResult = MoveToActor(m_pTargetPoint, 50.0f);
+    EPathFollowingRequestResult::Type eResult = MoveToActor(pTargetPoint, 50.0f);
 
-
- 
 }
 
 void ABaseAIController::OnMoveCompleted(
@@ -50,8 +43,20 @@ void ABaseAIController::OnMoveCompleted(
 )
 {
     Super::OnMoveCompleted(RequestID, Result);
+
+
+    // 設定されてないので何もしない
+    if (!m_pAIRoute) {
+        return;
+    }
+    int nRouteNum = m_pAIRoute->GetArrayNum();
+
     if (Result.Code == EPathFollowingResult::Success) {
-        // 到着。次のターゲットへ、とか攻撃開始、とかはここ
+        m_nRouteIndex++;
+        if (m_nRouteIndex >= nRouteNum) {// 巡回しきったら最初のTPに戻る
+            m_nRouteIndex = 0;
+        }
+        CommandMoveToTargetPoint();// 次のTPへ移動命令
     }
 }
 

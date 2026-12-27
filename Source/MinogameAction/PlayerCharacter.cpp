@@ -18,6 +18,11 @@
 #include "GameFramework/Controller.h" 
 
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Util/ComponentCollector.h"
+
+#include "Interface/DamageCauserInterface.h"
+
 // Sets default values
 APlayerCharacter::APlayerCharacter()
 {
@@ -44,10 +49,22 @@ void APlayerCharacter::BeginPlay()
     m_sInitialLocation = GetActorLocation();
     m_sInitialRotation = GetActorRotation();
 
+    // 一つしかないはず
     m_pSpringArm = FindComponentByClass<USpringArmComponent>();
+
+    // 一つしかないはず。
+    m_pSpringArm = FindComponentByClass<USpringArmComponent>();
+
 
     // 初期化が必要
     GetCharacterMovement()->MaxWalkSpeed = m_fBaseSpeed;
+
+    // 自分のコリジョンコンポーネントに衝突イベントバインド
+    // 現状カプセルコンポーネントは一つか
+    m_pCapsuleComponent = FindComponentByClass<UCapsuleComponent>();
+    if (m_pCapsuleComponent) {
+        m_pCapsuleComponent->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::OnBeginOverlap);
+    }
 }
 
 void APlayerCharacter::SetupLocalPlayerInputByEnhancedInput()
@@ -197,8 +214,8 @@ void APlayerCharacter::Move(const FInputActionValue& Value)
         FRotator TargetRotation = MoveDirection.Rotation();
         TargetRotation.Yaw -= 90.0f;
 
-        // モデルだけ回転
-        GetMesh()->SetRelativeRotation(TargetRotation);
+// モデルだけ回転
+GetMesh()->SetRelativeRotation(TargetRotation);
     }
 }
 void APlayerCharacter::MoveForward(float Value)
@@ -261,7 +278,7 @@ void APlayerCharacter::RotateCamera(const FInputActionValue& Value)
         DebugUtil::Assert(false, "No Camera!");
         return;
     }
-    
+
     // ValueをFVector2Dに(FInputActionValueはTemplateで取得関数が書かれてるので
     // この形に慣れるしかない)
     const FVector2D StickValue = Value.Get<FVector2D>();
@@ -281,4 +298,35 @@ void APlayerCharacter::RotateCamera(const FInputActionValue& Value)
     // 回転反映
     m_pSpringArm->SetRelativeRotation(CameraRotation);
 
+}
+
+void APlayerCharacter::OnBeginOverlap(
+    UPrimitiveComponent* OverlappedComp,
+    AActor* OtherActor,
+    UPrimitiveComponent* OtherComp,
+    int32 OtherBodyIndex,
+    bool bFromSweep,
+    const FHitResult& SweepResult
+)
+{
+    if (!OtherActor) {
+        return;
+    }
+    
+    // ダメージ与える系の奴と接触した時
+    if (IDamageCauserInterface* pCauser = Cast<IDamageCauserInterface>(OtherActor)) {
+        pCauser->DamageProcess(this);
+    }
+}
+
+float APlayerCharacter::TakeDamage(
+    float DamageAmount,
+    FDamageEvent const& DamageEvent,
+    AController* EventInstigator,
+    AActor* DamageCauser
+)
+{
+    DebugUtil::Print("Death!");
+    Respawn();
+    return DamageAmount;
 }
