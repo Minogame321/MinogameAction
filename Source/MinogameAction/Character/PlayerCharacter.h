@@ -23,6 +23,9 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	// ダッシュ入力中か（AnimInstanceがアニメーション切り替えに使う）
+	bool IsDashing() const { return m_bIsDashing; }
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -50,6 +53,8 @@ protected:
 		const FHitResult& SweepResult
 	) override; 
 
+
+
 protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> m_pIMCPlayer;
@@ -60,4 +65,7 @@ protected:
 	float m_fBaseSpeed;
 	// ダッシュする時の速度
 	float m_fDashSpeed;
+
+	// ダッシュ入力中か（Dash()でtrue、DashEnd()でfalse）
+	bool m_bIsDashing = false;
 };

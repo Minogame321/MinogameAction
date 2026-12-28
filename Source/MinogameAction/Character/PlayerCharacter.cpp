@@ -123,6 +123,14 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
                     this,
                     &APlayerCharacter::DashEnd
                 );
+
+                // キャンセル（入力が途中で無効化）された時もダッシュを終わらせる
+                EnhancedInput->BindAction(
+                    Mapping.Action,
+                    ETriggerEvent::Canceled,
+                    this,
+                    &APlayerCharacter::DashEnd
+                );
             }
             else if (ActionName == FName("IA_Respawn")) {// リスポーン
                 EnhancedInput->BindAction(
@@ -234,11 +242,13 @@ void APlayerCharacter::MoveDirection(FVector Direction, float Value)
 
 void APlayerCharacter::Dash()
 {
+    m_bIsDashing = true;
     GetCharacterMovement()->MaxWalkSpeed = m_fDashSpeed;
 }
 
 void APlayerCharacter::DashEnd()
 {
+    m_bIsDashing = false;
     GetCharacterMovement()->MaxWalkSpeed = m_fBaseSpeed;
 }
 
